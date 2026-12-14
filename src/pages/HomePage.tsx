@@ -223,7 +223,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {settings.playlistEnabled && playlistLink && (
+        {settings.playlistEnabled && (
           <section className="relative overflow-hidden bg-gradient-to-b from-white to-zinc-50 py-20">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mb-12 text-center">
@@ -333,9 +333,11 @@ export function HomePage() {
                   </motion.article>
                 ))}
               </div>
+              ) : (
+                <p className="mt-8 rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 p-6 text-sm leading-6 text-zinc-500">Nossa equipe está sendo atualizada. Em breve, você poderá conhecer os colaboradores da PintarBH.</p>
+              )}
             </div>
           </section>
-        )}
 
         {beforeAfterProjects.length > 0 && (
           <section id="antes-depois" className="relative overflow-hidden py-14 md:py-20 scroll-mt-24">
@@ -414,14 +416,14 @@ export function HomePage() {
           </div>
         </section>
 
-        {team.length > 0 && (
-          <section id="equipe" className="relative overflow-hidden py-14 md:py-20 scroll-mt-24">
+        <section id="equipe" className="relative overflow-hidden py-14 md:py-20 scroll-mt-24">
             <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
               <motion.div {...fadeUp} className="max-w-2xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-zinc-500">Nossa equipe</p>
                 <h2 className="mt-4 text-3xl font-light md:text-5xl">Quem está por trás de cada pintura.</h2>
                 <p className="mt-4 text-sm leading-7 text-zinc-600">Conheça as pessoas que fazem parte da equipe PintarBH e cuidam de cada etapa do trabalho.</p>
               </motion.div>
+              {team.length > 0 ? (
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {team.map((member) => (
                   <motion.article {...fadeUp} key={member.id} className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-zinc-100">
