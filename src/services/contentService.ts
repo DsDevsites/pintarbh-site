@@ -46,10 +46,12 @@ function toInFilter(ids: string[]) {
 
 export async function getSettings(): Promise<SiteSettings> {
   if (supabase) {
-    const { data } = await supabase.from('site_settings').select('*').limit(1).maybeSingle();
+    const result = await supabase.from('site_settings').select('*').limit(1).maybeSingle();
+    const data = await assertSupabase(result);
     if (data?.content) return { ...defaultSettings, ...(data.content as Partial<SiteSettings>) };
+    return defaultSettings;
   }
-  return { ...defaultSettings, ...readLocal(keys.settings, defaultSettings) };
+  throw new Error('O banco de dados não está configurado. As configurações não foram carregadas.');
 }
 
 export async function saveSettings(settings: SiteSettings) {
@@ -64,10 +66,10 @@ export async function saveSettings(settings: SiteSettings) {
 
 export async function getServices(): Promise<Service[]> {
   if (supabase) {
-    const { data } = await supabase.from('services').select('*').order('created_at');
+    const data = await assertSupabase(await supabase.from('services').select('*').order('created_at'));
     return (data ?? []) as Service[];
   }
-  return readLocal(keys.services, defaultServices);
+  throw new Error('O banco de dados não está configurado. Os serviços não foram carregados.');
 }
 
 export async function saveServices(services: Service[]) {
@@ -88,9 +90,9 @@ export async function saveServices(services: Service[]) {
 
 export async function getProjects(): Promise<Project[]> {
   if (supabase) {
-    const { data } = await supabase.from('projects')
+    const data = await assertSupabase(await supabase.from('projects')
       .select('*, project_images(image_url, sort_order)')
-      .order('date', { ascending: false });
+      .order('date', { ascending: false }));
 
     if (data?.length) {
       return (data as DbProject[]).map((project) => ({
@@ -109,7 +111,7 @@ export async function getProjects(): Promise<Project[]> {
     }
     return [];
   }
-  return readLocal(keys.projects, defaultProjects);
+  throw new Error('O banco de dados não está configurado. Os projetos não foram carregados.');
 }
 
 export async function saveProjects(projects: Project[]) {
@@ -210,10 +212,10 @@ export async function saveTeamMembers(members: TeamMember[]) {
 
 export async function getTestimonials(): Promise<Testimonial[]> {
   if (supabase) {
-    const { data } = await supabase.from('testimonials').select('*').order('created_at');
+    const data = await assertSupabase(await supabase.from('testimonials').select('*').order('created_at'));
     return (data ?? []) as Testimonial[];
   }
-  return readLocal(keys.testimonials, defaultTestimonials);
+  throw new Error('O banco de dados não está configurado. Os depoimentos não foram carregados.');
 }
 
 export async function saveTestimonials(testimonials: Testimonial[]) {
@@ -256,9 +258,9 @@ export async function getContacts(): Promise<ContactMessage[]> {
   if (supabase) {
     const { data, error } = await supabase.from('contacts').select('*').order('created_at', { ascending: false });
     if (error) throw new Error(error.message);
-    if (data?.length) return (data as DbContact[]).map((item) => ({ ...item, createdAt: item.created_at }));
+    return (data ?? []).map((item) => ({ ...item, createdAt: item.created_at })) as ContactMessage[];
   }
-  return readLocal(keys.contacts, []);
+  throw new Error('O banco de dados não está configurado. Os contatos não foram carregados.');
 }
 
 export async function deleteContact(id: string) {
