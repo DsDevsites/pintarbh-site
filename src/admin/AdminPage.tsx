@@ -51,7 +51,7 @@ export function AdminPage() {
 
 function Login({ onLogged }: { onLogged: () => void }) {
   const [error, setError] = useState('');
-  const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: getSettings, staleTime: 5 * 60 * 1000 });
+  const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: getSettings, staleTime: 0, refetchOnWindowFocus: true });
   const settings = settingsQuery.data;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -83,10 +83,10 @@ function Login({ onLogged }: { onLogged: () => void }) {
 function AdminShell({ onLogout }: { onLogout: () => void }) {
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<Tab>('dashboard');
-  const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: getSettings, staleTime: 5 * 60 * 1000 });
-  const servicesQuery = useQuery({ queryKey: ['services'], queryFn: getServices, staleTime: 5 * 60 * 1000 });
-  const projectsQuery = useQuery({ queryKey: ['projects'], queryFn: getProjects, staleTime: 5 * 60 * 1000 });
-  const testimonialsQuery = useQuery({ queryKey: ['testimonials'], queryFn: getTestimonials, staleTime: 5 * 60 * 1000 });
+  const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: getSettings, staleTime: 0, refetchOnWindowFocus: true });
+  const servicesQuery = useQuery({ queryKey: ['services'], queryFn: getServices, staleTime: 0, refetchOnWindowFocus: true });
+  const projectsQuery = useQuery({ queryKey: ['projects'], queryFn: getProjects, staleTime: 0, refetchOnWindowFocus: true });
+  const testimonialsQuery = useQuery({ queryKey: ['testimonials'], queryFn: getTestimonials, staleTime: 0, refetchOnWindowFocus: true });
   const teamQuery = useQuery({ queryKey: ['team'], queryFn: getTeamMembers, staleTime: 0, refetchOnWindowFocus: true });
   const contactsQuery = useQuery({ queryKey: ['contacts'], queryFn: getContacts, staleTime: 0, refetchOnWindowFocus: true });
   const quotesQuery = useQuery({ queryKey: ['quotes'], queryFn: getQuotes, staleTime: 0, refetchOnWindowFocus: true });
